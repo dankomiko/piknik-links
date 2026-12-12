@@ -3,6 +3,9 @@
   var path = window.location.pathname.replace(/\/+$/, '') || '/';
   var match = path.match(/^\/sequence\/([0-9a-fA-F-]{8,})$/);
   var stackId = match ? match[1] : null;
+  // Group join links: /sequence/g/<token>. The app opens them; this page covers people without it.
+  var groupMatch = path.match(/^\/sequence\/g\/([A-Za-z0-9_-]{16,64})$/);
+  var groupToken = groupMatch ? groupMatch[1] : null;
   var query = window.location.search || '';
   var tokenMatch = query.match(/[?&]t=([A-Za-z0-9_-]{16,64})(?:&|$)/);
   var token = tokenMatch ? tokenMatch[1] : null;
@@ -52,7 +55,7 @@
     else if (apkLive) soonNote.textContent = 'Android installs directly. iPhone coming soon.';
   }
 
-  if (!stackId) {
+  if (!stackId && !groupToken) {
     // Marketing root (and unknown paths that aren't invite deep links).
     if (path && path !== '/' && path !== '/index.html' && !/\.html$/i.test(path)) {
       // Keep marketing visible; invite-only dead paths still show the site.
@@ -82,6 +85,11 @@
     get.rel = 'noopener noreferrer';
   } else {
     get.href = cfg.apkUrl || '#';
+  }
+
+  if (groupToken) {
+    showGroupInvite();
+    return;
   }
 
   var TAGLINE = 'One shot each.\nNo peeking until everyone’s in.';
@@ -187,6 +195,34 @@
         showPreview(data);
       })
       .catch(function () {});
+  }
+
+  function showGroupInvite() {
+    var groupPath = 'sequence/g/' + groupToken;
+    document.body.classList.add('group-invite');
+    document.title = 'You’re invited to a Group · Piknik';
+    title.textContent = 'You’re invited to a Group';
+    body.textContent = 'Join to start Pikniks with the same people anytime.\nOne shot each.';
+    open.textContent = 'Join this Group';
+    if (isAndroid) {
+      var groupFallback = encodeURIComponent(cfg.apkUrl || window.location.href);
+      open.href = 'intent://' + groupPath + '#Intent;scheme=' + cfg.appScheme + ';package=' + cfg.androidPackage + ';S.browser_fallback_url=' + groupFallback + ';end';
+      reopen.href = 'intent://' + groupPath + '#Intent;scheme=' + cfg.appScheme + ';package=' + cfg.androidPackage + ';end';
+      get.addEventListener('click', function () {
+        setTimeout(function () { reopen.hidden = false; }, 1500);
+      });
+      note.textContent = 'New to Piknik? Install it, then come back to this link to join.';
+    } else if (isIOS) {
+      open.href = cfg.appScheme + '://' + groupPath;
+      get.hidden = true;
+      note.textContent = isHttpUrl(cfg.appStoreUrl)
+        ? 'Get Piknik on the App Store, then open this link again.'
+        : 'Piknik for iPhone is coming soon.';
+    } else {
+      open.href = cfg.appScheme + '://' + groupPath;
+      note.textContent = 'Open this link on your phone to join.';
+    }
+    open.hidden = false;
   }
 
   document.title = 'You’re invited to a Piknik';

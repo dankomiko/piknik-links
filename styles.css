@@ -654,6 +654,10 @@ body.invite-mode .invite {
   font-weight: 700;
 }
 
+.group-invite .invite h1 {
+  text-align: center;
+}
+
 .invite .btn {
   display: block;
   text-align: center;
