@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Piknik — One shot each.</title>
+<meta name="description" content="Start a Piknik, invite your friends, and add your shots. Everything stays hidden until everyone is in. Then comes the reveal.">
+<meta name="theme-color" content="#12141a">
+<link rel="canonical" href="https://pknk.app/">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Piknik">
+<meta property="og:url" content="https://pknk.app/">
+<meta property="og:title" content="Piknik — One shot each.">
+<meta property="og:description" content="Start a Piknik, invite your friends, and add your shots. Everything stays hidden until everyone is in. Then comes the reveal.">
+<meta property="og:image" content="https://pknk.app/assets/home-screen.png">
+<meta property="og:image:alt" content="Piknik app home screen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Piknik — One shot each.">
+<meta name="twitter:description" content="Start a Piknik, invite your friends, and add your shots. Everything stays hidden until everyone is in. Then comes the reveal.">
+<meta name="twitter:image" content="https://pknk.app/assets/home-screen.png">
+
+<link rel="preload" href="/fonts/UncutSans-Bold.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="/lander/unfold.css?v=2">
+<link rel="stylesheet" href="/lander/home.css?v=3">
+<style id="unfold-theme">:root{--ink:#12141a;--bone:#f4f4f7;--accent:#ff9016;--tint:#ff9016}</style>
+<link rel="stylesheet" href="/lander/piknik.css?v=4">
+<script>(function (h) {
+  h.classList.add('pre');
+  // the home page always opens at the top (or at the #section asked for), not where a reload left it
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  var arriving = false;
+  try { arriving = !!sessionStorage.getItem('unfold-pt'); } catch (e) {}
+  if (arriving) h.classList.add('arriving');
+  // the preloader runs on a fresh visit to the top of the page, not on arrival from another page
+  if (!arriving && !/^#(features|screens|get)$/.test(location.hash) && !matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('preloading');
+})(document.documentElement);</script>
+</head>
+<body data-page="home">
+<div class="pt" id="pt" aria-hidden="true"></div>
+<div class="pl" id="pl" aria-hidden="true">
+  <div class="pl-bg"></div>
+  <div class="pl-cap" id="pl-cap"><i id="pl-dot"></i></div>
+  <div class="pl-sh" id="pl-sh"></div>
+</div>
+<script src="/lander/preload.js?v=2"></script>
+
+<nav class="nav pk" id="nav" aria-label="Main">
+  <div class="nav-l">
+    <a class="l" href="/#features" data-go="#features" data-t="nav.features">How it works</a>
+    <a class="l" href="/support.html" data-t="nav.support">Support</a>
+  </div>
+  <a class="wm" href="/" aria-label="Piknik"><img class="wm-logo" src="/assets/piknik-logo.svg" width="83" height="29" alt=""></a>
+  <a class="get" href="/#get" data-go="#get" data-t="nav.cta">Get the&nbsp;app</a>
+</nav>
+
+<main>
+  <!-- 01 hero → portal -->
+  <section class="w-hero" id="top"><div class="stage">
+    <div class="hero gut" id="hero">
+      <div class="col win" id="win">
+        <div class="reel" id="reel">
+          <div class="reel-set" data-list="reel.items"><template><span class="shot"><img data-attr="src:.image; alt:.title" alt="" decoding="async"></span></template></div>
+          <div class="reel-set" data-list="reel.items" aria-hidden="true"><template><span class="shot"><img data-attr="src:.image" alt="" decoding="async"></span></template></div>
+        </div>
+      </div>
+      <h1 class="col hero-h">
+        <span class="ln"><span class="li"><span class="bold" data-t="hero.line1Bold">One shot</span> <span class="thin" data-t="hero.line1Thin">each.</span></span></span>
+        <span class="ln"><span class="li"><span class="thin" data-t="hero.line2Thin">No peeking till</span> <span class="cap cap-odo"><span class="odo" id="odo" data-t="hero.amount">8/8</span></span> <span class="bold" data-t="hero.line2Bold">are in.</span></span></span>
+      </h1>
+      <div class="col hero-foot">
+        <p data-h="hero.text">Start a <b>Piknik</b> with your friends. Everyone adds one shot, and nobody sees a thing until the last one is in.</p>
+        <span class="mono sc"><i></i><span data-t="hero.scroll">Scroll</span></span>
+        <a class="cta" id="cta" href="/#get" data-go="#get"><span data-t="hero.cta">Get the&nbsp;app</span><i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7 6h7v7"></path></svg></i></a>
+      </div>
+    </div>
+    <div class="portal gut" id="portal"><div class="p-reel" id="preel" aria-hidden="true"></div><div class="p-wash" id="pwash"></div>
+      <div class="p-ppl" data-list="intro.photos"><template><div class="pp"><img data-attr="src:.image; alt:.alt" alt="" decoding="async"></div></template></div>
+      <div class="col"><span class="mono" data-t="intro.kicker">How it works</span><h2><span data-t="intro.titleBold">Three steps,</span> <span class="thin" data-t="intro.titleThin">one reveal.</span></h2></div>
+    </div>
+  </div></section>
+
+  <!-- 02 features + 03 screens: one stepped stage, one scroll gesture per step -->
+  <section class="w-feat" id="features"><div class="stage feat">
+    <div class="feat-grid col gut">
+      <div class="idx">
+        <span class="mono" data-t="features.kicker">How it works</span>
+        <div class="odo-big" aria-hidden="true"><span class="d">0</span><span class="d"><span class="col3" id="fodo" data-list="features.items"><template><i data-t="$i"></i></template></span></span></div>
+        <div class="segs" data-list="features.items"><template><i><b></b></i></template></div>
+      </div>
+      <div class="fbox"><i class="glare" aria-hidden="true"></i>
+        <div class="fmask" id="fmask" data-list="features.items"><template><div class="shot"><img data-attr="src:.image; alt:.label" alt="" decoding="async"></div></template></div>
+      </div>
+      <div class="ftext" data-list="features.items"><template>
+        <div class="fb"><span class="ln"><span class="li mono" data-t=".label"></span></span><h3><span class="ln"><span class="li" data-t=".titleBold"></span></span><span class="ln"><span class="li thin" data-t=".titleThin"></span></span></h3><p><span class="ln"><span class="li" data-t=".text"></span></span></p></div>
+      </template></div>
+    </div>
+    <div class="gal gut" id="gal">
+      <span id="screens" class="sr"></span>
+      <div class="col gal-head"><h2><span data-t="screens.titleBold">Piknik for…</span> <span class="thin" data-t="screens.titleThin">whatever you’re up to.</span></h2><span class="mono" id="gal-n"></span></div>
+      <div class="col pills" id="pills" data-list="screens.items"><template>
+        <div class="pill" data-attr="data-name:.name"><span class="num" data-t="$n"></span><span class="vl" data-t=".name"></span><div class="body"><div class="shot"><img data-attr="src:.image; alt:.title" alt="" decoding="async" loading="lazy"></div><div class="cap-t"><b data-t=".title"></b><span data-t=".text"></span></div></div></div>
+      </template></div>
+    </div>
+  </div></section>
+
+  <!-- 07 end -->
+  <section class="w-end" id="get"><div class="stage end">
+    <div class="bands" id="bands" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="drop gut" id="drop">
+      <div class="col dtop">
+        <h2><span data-t="final.titleBold">Start a Piknik.</span><br><span class="thin" data-t="final.titleThin">One shot each.</span></h2>
+        <div class="dside">
+          <div class="getrow">
+            <a class="bigcta" id="get-android" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m-4-4 4 4 4-4M4 16h12"></path></svg><span>Download for Android</span></a>
+            <a class="bigcta" id="get-ios" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m-4-4 4 4 4-4M4 16h12"></path></svg><span>Download on the App Store</span></a>
+          </div>
+          <ul class="facts" id="facts"></ul>
+        </div>
+      </div>
+      <div class="col dfoot mono"><span>© <span data-t="brand.year">2026</span> Piknik</span><span class="dlinks"><a href="/privacy.html" data-t="footer.privacy">Privacy</a> · <a href="/terms.html" data-t="footer.terms">Terms</a> · <a href="/delete-account.html" data-t="footer.delete">Delete account</a> · <a href="/support.html" data-t="footer.support">Support</a></span><a href="mailto:support@pknk.app" data-attr="href:mailto:{brand.email}" data-t="brand.email">support@pknk.app</a></div>
+      <div class="wm" aria-hidden="true"><svg class="wm-shape" viewBox="466 50 728 252" fill="currentColor"><path d="M541.029 105.832C524.854 105.832 509.905 111.182 497.842 120.186C480.193 133.376 468.749 154.431 468.749 178.111V296.055C468.749 298.383 470.644 300.278 472.973 300.278H496.727C499.056 300.278 500.951 298.383 500.951 296.055V238.229C513.224 246.44 528.136 250.985 544.125 250.317C581.206 248.756 611.413 218.759 613.209 181.691C615.215 140.213 582.061 105.832 541.029 105.832ZM541.029 218.177C518.934 218.177 500.951 200.206 500.951 178.111C500.951 156.016 518.934 138.033 541.029 138.033C563.124 138.033 581.095 156.016 581.095 178.111C581.095 200.206 563.124 218.177 541.029 218.177Z"/><path d="M907.715 107.157C872.033 107.838 843.807 137.724 843.807 173.405V245.35C843.807 247.678 845.702 249.573 848.031 249.573H871.785C874.114 249.573 876.009 247.678 876.009 245.35V172.315C876.009 153.799 891.341 138.813 909.969 139.358C927.902 139.891 941.935 155.075 941.935 173.009V245.338C941.935 247.666 943.829 249.561 946.158 249.561H969.912C972.241 249.561 974.136 247.666 974.136 245.338V172.303C974.136 135.952 944.213 106.451 907.715 107.145V107.157Z"/><path d="M663.641 107.95H639.887C637.554 107.95 635.663 109.841 635.663 112.173V245.35C635.663 247.683 637.554 249.573 639.887 249.573H663.641C665.974 249.573 667.865 247.683 667.865 245.35V112.173C667.865 109.841 665.974 107.95 663.641 107.95Z"/><path d="M651.381 88.2198C661.322 88.2198 669.381 80.161 669.381 70.2198C669.381 60.2787 661.322 52.2198 651.381 52.2198C641.44 52.2198 633.381 60.2787 633.381 70.2198C633.381 80.161 641.44 88.2198 651.381 88.2198Z"/><path d="M1031.52 107.95H1007.76C1005.43 107.95 1003.54 109.841 1003.54 112.173V245.35C1003.54 247.683 1005.43 249.573 1007.76 249.573H1031.52C1033.85 249.573 1035.74 247.683 1035.74 245.35V112.173C1035.74 109.841 1033.85 107.95 1031.52 107.95Z"/><path d="M1035.45 79.2394C1039.26 70.055 1034.89 59.5255 1025.71 55.7212C1016.53 51.9169 1006 56.2784 1002.19 65.4628C998.387 74.6471 1002.75 85.1766 1011.93 88.9809C1021.12 92.7852 1031.65 88.4238 1035.45 79.2394Z"/><path d="M768.32 175.709L820.362 114.947C822.988 111.888 820.808 107.157 816.771 107.157H785.3C783.95 107.157 782.662 107.739 781.77 108.742L731.091 165.949V56.8117C731.091 54.4833 729.196 52.5883 726.867 52.5883H703.113C700.784 52.5883 698.889 54.4833 698.889 56.8117V245.363C698.889 247.691 700.784 249.586 703.113 249.586H726.867C729.196 249.586 731.091 247.691 731.091 245.363V184.998L783.034 248.88C783.405 249.326 783.95 249.598 784.532 249.598H824.425C826.06 249.598 826.951 247.703 825.923 246.44L768.32 175.721V175.709Z"/><path d="M1191.58 246.415L1133.98 175.696L1186.02 114.935C1188.65 111.876 1186.47 107.145 1182.43 107.145H1150.96C1149.61 107.145 1148.32 107.727 1147.43 108.73L1096.75 165.937V56.7993C1096.75 54.4709 1094.85 52.576 1092.53 52.576H1068.77C1066.44 52.576 1064.55 54.4709 1064.55 56.7993V245.35C1064.55 247.678 1066.44 249.573 1068.77 249.573H1092.53C1094.85 249.573 1096.75 247.678 1096.75 245.35V184.985L1148.69 248.868C1149.06 249.313 1149.61 249.586 1150.19 249.586H1190.08C1191.72 249.586 1192.61 247.691 1191.58 246.428V246.415Z"/></svg></div>
+    </div>
+  </div></section>
+</main>
+
+<script src="/config.js?v=20261119-v12"></script>
+<script src="/lander/site.js?v=9"></script>
+<script src="/lander/apply.js?v=2"></script>
+<script src="/lander/lander.js?v=2"></script>
+<script src="/lander/core.js?v=2"></script>
+<script src="/lander/vendor/gsap.min.js?v=3.12.5"></script>
+<script src="/lander/vendor/ScrollTrigger.min.js?v=3.12.5"></script>
+<script src="/lander/home.js?v=4"></script>
+</body></html>

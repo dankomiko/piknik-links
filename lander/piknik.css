@@ -1,0 +1,103 @@
+/* Piknik on top of Unfold: the app's font, colours and containers, our own header, and the gaps left by the sections we dropped. */
+@font-face { font-family: "Uncut Sans"; src: url("/fonts/UncutSans-Regular.otf") format("opentype"); font-weight: 100 449; font-style: normal; font-display: swap; }
+@font-face { font-family: "Uncut Sans"; src: url("/fonts/UncutSans-Medium.otf") format("opentype"); font-weight: 450 549; font-style: normal; font-display: swap; }
+@font-face { font-family: "Uncut Sans"; src: url("/fonts/UncutSans-Semibold.otf") format("opentype"); font-weight: 550 649; font-style: normal; font-display: swap; }
+@font-face { font-family: "Uncut Sans"; src: url("/fonts/UncutSans-Bold.otf") format("opentype"); font-weight: 650 900; font-style: normal; font-display: swap; }
+
+/* ---------- the app's palette (links-site/styles.css) in place of the template's mixed shades ---------- */
+:root {
+  --f: "Uncut Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --ink2: #1c1f27;            /* dark surface: cards, sheets */
+  --ink3: #2a2e38;            /* dark line */
+  --bone2: #ececf0;           /* light soft surface */
+  --mute-d: #9a9eaa;          /* muted text on dark */
+  --mute-l: #787b86;          /* muted text on light */
+  --thin-d: #9a9eaa;
+  --thin-l: #9a9da8;
+  --line-d: rgba(255, 255, 255, .08);
+  --on-accent: #fff;
+  --r-card: 28px;             /* the app's big rounded cards */
+}
+
+/* the app pairs a bold title with a bold muted half ("5 of 8 are in"), never a light weight */
+.thin { font-weight: 700; letter-spacing: -.02em; }
+.hero-h, .portal h2, .fb h3, .gal-head h2, .drop h2 { letter-spacing: -.03em; }
+
+/* ---------- header: nav on the left, logo in the middle, the one orange button on the right ---------- */
+.nav.pk {
+  left: 12px; right: 12px; transform: none;
+  max-width: 1280px; margin-inline: auto;
+  height: 64px; padding: 0 10px 0 14px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px;
+  border-radius: 22px; background: color-mix(in srgb, var(--ink2) 88%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 0 0 1px var(--line-d), 0 18px 40px -20px rgba(0, 0, 0, .6);
+  overflow: visible;
+}
+.nav.pk .nav-l { display: flex; align-items: center; gap: 2px; grid-column: 1; grid-row: 1; }
+.nav.pk .l { font: 500 15px var(--f); color: var(--mute-d); padding: 10px 12px; border-radius: 12px; }
+.nav.pk .l:hover, .nav.pk .l.on, .nav.pk .l[aria-current="page"] { color: var(--bone); background: rgba(255, 255, 255, .05); }
+.nav.pk .wm { grid-column: 2; grid-row: 1; margin: 0; display: flex; align-items: center; }
+.wm-logo { height: 28px; width: auto; }
+.nav.pk .get {
+  grid-column: 3; grid-row: 1; justify-self: end; margin: 0;
+  background: var(--accent); color: var(--on-accent);
+  font: 600 15px var(--f); padding: 0 20px; height: 44px; display: inline-flex; align-items: center; border-radius: 99px;
+}
+.nav.pk .get:hover { background: #ec810b; }
+.nav.pk .mbtn { grid-column: 1; grid-row: 1; justify-self: start; margin: 0; color: var(--bone); }
+.mmenu { border-radius: 24px; background: var(--ink2); top: calc(env(safe-area-inset-top, 0px) + 8px); padding: 76px 22px 14px; }
+/* menu rows sized like the app's list rows, not poster type */
+.mmenu .ml { font: 600 19px/1.2 var(--f); letter-spacing: -.01em; padding: 16px 2px; border-top: 1px solid var(--line-d); }
+@media (max-width: 680px) {
+  .nav.pk { left: 8px; right: 8px; height: 58px; padding: 0 8px; border-radius: 20px; }
+  .nav.pk .nav-l { display: none; }
+  .wm-logo { height: 24px; }
+  .nav.pk .get { height: 40px; padding: 0 14px; font-size: 14px; }
+}
+/* every stage starts under the taller header */
+.hero { padding-top: calc(env(safe-area-inset-top, 0px) + 96px); }
+
+/* ---------- containers: the app's rounded cards instead of the template's full capsules ---------- */
+.win { border-radius: 36px; }
+@media (max-width: 700px) { .win { border-radius: var(--r-card); } }
+.pill { border-radius: var(--r-card); }
+.plan, .rv { border-radius: var(--r-card); }
+
+/* ---------- headline: sized so the longer second line always fits the 1280px column ---------- */
+.hero-h { font-size: clamp(44px, 8.6vw, 112px); }
+@media (max-width: 700px) {
+  .hero-h { font-size: 11.6vw; }
+  /* on phones the second line may wrap, staying right-aligned */
+  .hero-h .ln + .ln .li { flex-wrap: wrap; justify-content: flex-end; white-space: normal; row-gap: 0; }
+}
+
+/* the one orange moment in the headline: the shots-in counter */
+.cap-odo { background: var(--accent); color: var(--on-accent); }
+
+/* ---------- buttons: primary actions are solid orange pills, as in the app ---------- */
+.cta { background: var(--accent); color: var(--on-accent); }
+.cta i { background: rgba(255, 255, 255, .22); color: var(--on-accent); }
+.bigcta { background: var(--accent); color: var(--on-accent); }
+.bigcta:hover { background: #ec810b; }
+
+/* step progress: the current step is an orange bar, like the shots-in bar */
+.segs i b { background: var(--accent); }
+
+/* ---------- final screen ---------- */
+/* with no pricing section above it, the final screen starts right after the screens instead of overlapping them */
+.w-end { margin-top: 0; }
+.getrow { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (min-width: 701px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 420px; } }
+/* the closing watermark is a silhouette of the real wordmark, running off the bottom edge */
+.drop .wm { display: flex; justify-content: center; line-height: 0; color: var(--ink2); }
+.drop .wm .wm-shape { width: min(92vw, 1180px); height: auto; margin-bottom: -6%; }
+
+/* ---------- phone polish ---------- */
+@media (max-width: 700px) {
+  /* the closing line keeps "One shot each." on one line instead of leaving "One" on its own */
+  .drop h2 { font-size: 12.2vw; }
+  .drop h2 .thin { white-space: nowrap; }
+  /* the screens gallery title clears the header instead of sitting right under it */
+  .gal { padding-top: calc(env(safe-area-inset-top, 0px) + 104px); }
+}
